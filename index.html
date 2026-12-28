@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="PorehqCRg5NrBsVYUgPfuvt_CvtC6CRhT_uTnqxITfI" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldPulse Utilities — Gold &amp; Silver Rate Calculator, EMI/SIP, Live Weather &amp; AQI, Speed Test &amp; QR Studio</title>
+  <meta name="description" content="Free daily utility hub: Live 24K/22K Gold &amp; Silver jewellery GST calculator, Loan EMI &amp; SIP planner, live Weather &amp; Air Quality Index (AQI), internet speed &amp; latency test, QR code studio, and cryptographic password generator with Three.js 3D motion." />
+  <meta name="keywords" content="gold price calculator india 22k 24k, emi calculator, sip calculator, air quality near me aqi live, weather aqi checker, internet speed test online, qr code generator, strong password generator" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GoldPulse Utilities",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="ads-config.js"></script>
+  <script defer src="ad-bridge.js"></script>
+</head>
+<body>
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div id="loader-overlay" class="loader-overlay hidden" role="status" aria-live="polite">
+    <div class="reactor-wrap">
+      <svg class="reactor-svg" viewBox="0 0 156 156">
+        <circle class="ring r-track" cx="78" cy="78" r="60" />
+        <circle id="loader-ring-prog" class="ring r-prog" cx="78" cy="78" r="60" />
+        <circle class="ring r1" cx="78" cy="78" r="46" />
+        <circle class="ring r2" cx="78" cy="78" r="32" />
+      </svg>
+      <div id="loader-pct" class="loader-pct">0%</div>
+    </div>
+    <h3 id="loader-title" style="margin:0;">Initializing</h3>
+    <div class="prog-track"><div id="loader-bar" class="prog-fill"></div></div>
+    <p id="loader-sub" class="muted" style="margin:0;">Preparing telemetry...</p>
+    <div class="stage-row">
+      <span id="st-0" class="st-chip on">1. Connect</span>
+      <span id="st-1" class="st-chip">2. Sample Telemetry</span>
+      <span id="st-2" class="st-chip">3. Complete</span>
+    </div>
+    <button id="btn-loader-cancel" class="btn sm glass" type="button">Cancel</button>
+  </div>
+
+  <div id="toast-bar" class="toast hidden"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-orb" aria-hidden="true"></div>
+      <div>
+        <div class="brand-title">GOLDPULSE <span>UTILITIES 3D</span></div>
+        <div class="brand-sub">Gold &amp; Silver GST · EMI/SIP · Live Weather &amp; AQI · Speed &amp; QR</div>
+      </div>
+    </div>
+    <div class="pill-live" id="ad-live-badge">ZERO-KEY TELEMETRY · SAFE ADS</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-tag">THREE.JS 3D MOTION · DAILY FINANCE, AQI &amp; TOOLKIT</div>
+      <h1>Gold/Silver Billing, EMI &amp; Live <span class="grad">Weather, AQI &amp; Speed Lab</span></h1>
+      <p>
+        24K/22K Gold aur Silver making + GST bill turant calculate karo, EMI/SIP wealth chart dekho, kisi bhi shehar ka live Temperature + US AQI/PM2.5 check karo, net speed test chalao, aur custom QR codes + secure keys banao.
+      </p>
+    </section>
+
+    <nav class="tabs-bar" aria-label="Utility modules">
+      <button class="tab-btn active" data-tab="gold" type="button" data-ad-action="1">Gold / Silver &amp; EMI / SIP</button>
+      <button class="tab-btn" data-tab="weather" type="button" data-ad-action="1">Weather &amp; Live AQI Near Me</button>
+      <button class="tab-btn" data-tab="speed" type="button" data-ad-action="1">Speed &amp; Latency Test</button>
+      <button class="tab-btn" data-tab="qr" type="button" data-ad-action="1">QR Studio &amp; Password Vault</button>
+    </nav>
+
+    <!-- TAB 1: GOLD/SILVER + EMI/SIP -->
+    <section id="panel-gold" class="studio-panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Gold &amp; Silver Jewellery GST Calculator</h2>
+          <p class="muted">Editable daily bullion rate + hallmark purity, wastage, making charges &amp; 3% GST invoice breakdown.</p>
+          <div class="row">
+            <button class="btn sm glass gp-preset" data-purity="1" data-rate="78500" type="button">24K Preset</button>
+            <button class="btn sm glass gp-preset" data-purity="0.916" data-rate="71900" type="button">22K Hallmark</button>
+            <button class="btn sm glass gp-preset" data-purity="0.75" data-rate="58880" type="button">18K Gold</button>
+            <button class="btn sm glass gp-preset" data-purity="silver" data-rate="940" type="button">999 Silver (10g)</button>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>Purity Grade</label>
+              <select id="gp-purity" class="sel-dark" style="width:100%;">
+                <option value="1">24K (99.9%)</option>
+                <option value="0.916" selected>22K (91.6%)</option>
+                <option value="0.75">18K (75.0%)</option>
+                <option value="0.585">14K (58.5%)</option>
+                <option value="silver">Silver 999</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Market Rate (₹ per 10g)</label>
+              <input id="gp-rate" type="number" class="in-dark" value="71900" min="1" />
+            </div>
+            <div class="field">
+              <label>Weight (grams)</label>
+              <input id="gp-weight" type="number" class="in-dark" value="10" min="0.1" step="0.1" />
+            </div>
+            <div class="field">
+              <label>Making Type</label>
+              <select id="gp-making-type" class="sel-dark" style="width:100%;">
+                <option value="pct" selected>% of Metal Value</option>
+                <option value="flat">Flat ₹ per Gram</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Making Value (% or ₹/g)</label>
+              <input id="gp-making" type="number" class="in-dark" value="10" min="0" step="0.5" />
+            </div>
+            <div class="field">
+              <label>Wastage %</label>
+              <input id="gp-wastage" type="number" class="in-dark" value="1.5" min="0" step="0.5" />
+            </div>
+            <div class="field">
+              <label>GST %</label>
+              <input id="gp-gst" type="number" class="in-dark" value="3" min="0" step="0.5" />
+            </div>
+            <div class="field">
+              <label>Old Exchange Deduction (₹)</label>
+              <input id="gp-old" type="number" class="in-dark" value="0" min="0" />
+            </div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-box"><div class="metric-label">Metal Value</div><div id="out-gp-metal" class="metric-val gold">₹0</div></div>
+            <div class="metric-box"><div class="metric-label">Making + Wastage</div><div id="out-gp-making" class="metric-val">₹0</div></div>
+            <div class="metric-box"><div class="metric-label">GST Tax</div><div id="out-gp-gst" class="metric-val cyan">₹0</div></div>
+            <div class="metric-box"><div class="metric-label">Final Net Payable</div><div id="out-gp-total" class="metric-val gold">₹0</div></div>
+          </div>
+          <div class="bar-split" title="Metal vs Making/Tax Share">
+            <div id="gp-bar-m" class="bar-p" style="width:80%;"></div>
+            <div id="gp-bar-extra" class="bar-i" style="width:20%;"></div>
+          </div>
+          <div class="row">
+            <button id="btn-gp-copy" class="btn accent" type="button" data-ad-action="1">Copy Detailed Bill</button>
+            <button id="btn-gp-print" class="btn glass" type="button" data-ad-action="1">Save Receipt (.txt)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Loan EMI &amp; SIP Wealth Planner</h2>
+          <p class="muted">Compare Home/Gold/Car Loan EMI costs alongside Mutual Fund SIP wealth growth.</p>
+          <div class="field-grid">
+            <div class="field"><label>Loan Principal (₹)</label><input id="emi-principal" type="number" class="in-dark" value="500000" min="1000" /></div>
+            <div class="field"><label>Annual Interest (%)</label><input id="emi-rate" type="number" class="in-dark" value="9.5" min="0.5" step="0.1" /></div>
+            <div class="field"><label>Tenure (Months)</label><input id="emi-months" type="number" class="in-dark" value="36" min="1" /></div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-box"><div class="metric-label">Monthly EMI</div><div id="out-emi-monthly" class="metric-val gold">₹0</div></div>
+            <div class="metric-box"><div class="metric-label">Total Interest</div><div id="out-emi-interest" class="metric-val cyan">₹0</div></div>
+            <div class="metric-box"><div class="metric-label">Total Payment</div><div id="out-emi-total" class="metric-val">₹0</div></div>
+          </div>
+          <div class="bar-split">
+            <div id="emi-bar-p" class="bar-p" style="width:85%;"></div>
+            <div id="emi-bar-i" class="bar-i" style="width:15%;"></div>
+          </div>
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:16px 0;" />
+          <div class="field-grid">
+            <div class="field"><label>Monthly SIP (₹)</label><input id="sip-monthly" type="number" class="in-dark" value="5000" min="100" /></div>
+            <div class="field"><label>Exp. Return (% p.a.)</label><input id="sip-rate" type="number" class="in-dark" value="12" min="1" step="0.5" /></div>
+            <div class="field"><label>Duration (Years)</label><input id="sip-years" type="number" class="in-dark" value="10" min="1" max="50" /></div>
+            <div class="field"><label>Annual Step-Up (%)</label><input id="sip-step" type="number" class="in-dark" value="0" min="0" max="50" /></div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-box"><div class="metric-label">Invested</div><div id="out-sip-inv" class="metric-val">₹0</div></div>
+            <div class="metric-box"><div class="metric-label">Est. Wealth Gain</div><div id="out-sip-gain" class="metric-val cyan">₹0</div></div>
+            <div class="metric-box"><div class="metric-label">Maturity Corpus</div><div id="out-sip-total" class="metric-val gold">₹0</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WEATHER & LIVE AQI -->
+    <section id="panel-weather" class="studio-panel hidden">
+      <div class="card">
+        <h2>Live Air Quality Index (AQI) &amp; Weather Monitor</h2>
+        <p class="muted">Real-time Open-Meteo Forecast + US AQI, PM2.5, PM10, NO2 &amp; Ozone readings (0 API key required).</p>
+        <div class="row">
+          <input id="w-city-in" type="text" class="in-dark" style="max-width:260px;" value="Delhi" placeholder="Enter city (e.g. Delhi, Mumbai, Tokyo)..." />
+          <button id="btn-w-search" class="btn accent" type="button" data-ad-action="1">Check Live AQI &amp; Weather</button>
+          <button id="btn-w-gps" class="btn pink" type="button" data-ad-action="1">Air Quality Near Me (GPS)</button>
+        </div>
+        <div class="row">
+          <button class="btn sm glass w-quick" data-city="Delhi" type="button">Delhi</button>
+          <button class="btn sm glass w-quick" data-city="Mumbai" type="button">Mumbai</button>
+          <button class="btn sm glass w-quick" data-city="Bengaluru" type="button">Bengaluru</button>
+          <button class="btn sm glass w-quick" data-city="Dubai" type="button">Dubai</button>
+          <button class="btn sm glass w-quick" data-city="London" type="button">London</button>
+          <button class="btn sm glass w-quick" data-city="New York" type="button">New York</button>
+        </div>
+        <h3 id="w-location-label" style="margin:14px 0 6px;color:var(--cyan);">Click Check Live AQI &amp; Weather to fetch live telemetry</h3>
+        <div class="metric-grid">
+          <div class="metric-box"><div class="metric-label">Temperature</div><div id="w-temp" class="metric-val gold">-- °C</div><div id="w-cond" class="muted" style="margin:2px 0 0;">--</div></div>
+          <div class="metric-box"><div class="metric-label">US AQI Rating</div><div id="w-aqi" class="metric-val cyan">--</div><div id="w-aqi-badge" class="muted" style="margin:2px 0 0;">--</div></div>
+          <div class="metric-box"><div class="metric-label">PM2.5 / PM10</div><div id="w-pm25" class="metric-val">--</div><div id="w-pm10" class="muted" style="margin:2px 0 0;">PM10: --</div></div>
+          <div class="metric-box"><div class="metric-label">Humidity &amp; Wind</div><div id="w-hum" class="metric-val">--%</div><div id="w-wind" class="muted" style="margin:2px 0 0;">-- km/h</div></div>
+          <div class="metric-box"><div class="metric-label">NO2 &amp; Ozone</div><div id="w-no2" class="metric-val">--</div><div id="w-o3" class="muted" style="margin:2px 0 0;">O3: --</div></div>
+        </div>
+        <div id="w-forecast-row" class="metric-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERNET SPEED & PING TEST -->
+    <section id="panel-speed" class="studio-panel hidden">
+      <div class="card">
+        <h2>Real-Time Internet Speed, Latency &amp; Jitter Analyzer</h2>
+        <p class="muted">Measures true multi-sample HTTPS latency (ping), packet jitter, and streaming download throughput directly in your browser.</p>
+        <div class="row">
+          <button id="btn-spd-run" class="btn accent" type="button" data-ad-action="1">Start Live Speed Test (0% → 100%)</button>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-box"><div class="metric-label">Download Speed</div><div id="spd-dl" class="metric-val gold">-- Mbps</div></div>
+          <div class="metric-box"><div class="metric-label">Avg Latency (Ping)</div><div id="spd-ping" class="metric-val cyan">-- ms</div></div>
+          <div class="metric-box"><div class="metric-label">Network Jitter</div><div id="spd-jitter" class="metric-val">-- ms</div></div>
+          <div class="metric-box"><div class="metric-label">Stream Grade</div><div id="spd-grade" class="metric-val">Ready</div></div>
+        </div>
+        <div id="spd-hist-wrap" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QR STUDIO & PASSWORD VAULT -->
+    <section id="panel-qr" class="studio-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <h2>Custom HD QR Code Generator (PNG + SVG)</h2>
+          <p class="muted">Generate crisp, watermark-free scannable QR codes for URLs, UPI links, Wi-Fi payloads, or contact text.</p>
+          <input id="qr-text" type="text" class="in-dark" value="https://goldpulse-tools.vercel.app/" placeholder="Enter URL, UPI ID, or text..." />
+          <div class="field-grid">
+            <div class="field"><label>Foreground Color</label><input id="qr-fg" type="color" class="in-dark" value="#0f172a" style="height:40px;padding:4px;" /></div>
+            <div class="field"><label>Background Color</label><input id="qr-bg" type="color" class="in-dark" value="#ffffff" style="height:40px;padding:4px;" /></div>
+            <div class="field"><label>Bottom Caption (optional)</label><input id="qr-label" type="text" class="in-dark" placeholder="Scan Me" /></div>
+          </div>
+          <div class="qr-stage">
+            <canvas id="qr-canvas" width="260" height="260"></canvas>
+          </div>
+          <div class="row">
+            <button id="btn-qr-gen" class="btn accent" type="button" data-ad-action="1">Render QR Code</button>
+            <button id="btn-qr-png" class="btn pink" type="button" data-ad-action="1">Download PNG</button>
+            <button id="btn-qr-svg" class="btn glass" type="button" data-ad-action="1">Download Vector SVG</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Cryptographic Password &amp; API Key Generator</h2>
+          <p class="muted">Uses browser hardware CSPRNG (<code>crypto.getRandomValues</code>) with instant bit-entropy audit.</p>
+          <div class="row">
+            <label style="font-size:13px;">Length: <b id="pw-len-val">20</b>
+              <input id="pw-len" type="range" min="8" max="64" value="20" />
+            </label>
+          </div>
+          <div class="row" style="font-size:13px;">
+            <label><input id="pw-upper" type="checkbox" checked /> A-Z</label>
+            <label><input id="pw-lower" type="checkbox" checked /> a-z</label>
+            <label><input id="pw-num" type="checkbox" checked /> 0-9</label>
+            <label><input id="pw-sym" type="checkbox" checked /> !@#$%</label>
+            <label><input id="pw-noambig" type="checkbox" /> No 0O1lI</label>
+          </div>
+          <div class="row">
+            <input id="pw-out" type="text" class="in-dark" style="flex:1;font-family:monospace;font-size:15px;" readonly />
+            <button id="btn-pw-copy" class="btn pink" type="button">Copy</button>
+          </div>
+          <div id="pw-strength" class="muted" style="margin-top:8px;">Entropy: -- bits</div>
+          <div class="row">
+            <button id="btn-pw-gen" class="btn accent" type="button" data-ad-action="1">Generate Strong Key + Batch</button>
+          </div>
+          <textarea id="pw-batch" class="in-dark" rows="5" style="margin-top:10px;font-family:monospace;font-size:12px;" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card faq-card">
+      <h2>FAQ &amp; Network Hub</h2>
+      <details open>
+        <summary>How is the 22K/24K Gold &amp; Silver GST jewellery price calculated?</summary>
+        <p class="muted">GoldPulse computes Metal Value = Rate/10g * Weight(g) * Purity, adds Wastage % and Making Charges (% or flat ₹/g), deducts any Old Gold Exchange value, and applies standard 3% GST transparently.</p>
+      </details>
+      <details>
+        <summary>Are Weather &amp; Air Quality (AQI) numbers live without any API key?</summary>
+        <p class="muted">Yes — GoldPulse queries Open-Meteo's free public Geocoding, Weather Forecast, and Air Quality APIs directly over HTTPS to report current PM2.5, PM10, US AQI, NO2, and Ozone readings.</p>
+      </details>
+      <div class="cross-hub">
+        <span><b>Network Studios:</b></span>
+        <a href="https://omniforge-studio-3d.vercel.app/" target="_blank" rel="noopener">OmniForge Studio</a>
+        <a href="https://promptforge-ai.vercel.app/" target="_blank" rel="noopener">PromptForge AI</a>
+        <a href="https://cricketx-esports.vercel.app/" target="_blank" rel="noopener">CricketX Gaming</a>
+        <a href="https://hypercast-studio.vercel.app/" target="_blank" rel="noopener">HyperCast 1080p60</a>
+        <a href="https://pocketverse-hub.vercel.app/" target="_blank" rel="noopener">PocketVerse Hub</a>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="motion3d.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
